@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceClash: Ultimate Singing Battle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🎙️ VoiceClash 👑</h1>
+        <p>Sing your heart out, win battles, and climb the Leagues!</p>
+        <button id="btn-guide" onclick="toggleGuide(true)">📖 How to Play Guide</button>
+    </header>
+
+    <div class="game-container">
+        <div class="card arena">
+            <div class="round-info">
+                <div>⚔️ <strong>Round:</strong> <span id="current-round">1/3</span></div>
+                <div>Target Rank: <span style="color: var(--gold)">Gold League 🏆</span></div>
+            </div>
+
+            <div class="song-display">
+                <div class="song-title" id="song-title">Bohemian Rhapsody</div>
+                <div class="lyrics" id="lyrics">"Is this the real life? Is this just fantasy?"</div>
+            </div>
+
+            <div class="visualizer-box" id="visualizer">
+                <div class="visualizer-placeholder" id="viz-text">🎤 Press "Start Singing" to Mic Up</div>
+            </div>
+
+            <div class="controls">
+                <button id="btn-start" onclick="startSinging()">🎙️ Start Singing</button>
+                <button id="btn-submit" onclick="submitPerformance()" disabled>✅ Submit Song</button>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="league-badge" id="user-league">
+                🥉 RANK: BRONZE LEAGUE V
+            </div>
+
+            <div class="card">
+                <h3>📊 Live Leaderboard</h3>
+                <small style="color: #a5a5d9; display:block; margin-bottom: 8px;">💡 Click "You (Player)" to rename</small>
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Singer</th>
+                            <th>Points</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>🏅 Your Trophies & Awards</h3>
+                <div class="awards-container" id="awards-box">
+                    <div class="award-badge locked" id="award-perfect">🌟 Pitch Perfect</div>
+                    <div class="award-badge locked" id="award-goldmic">🎤 Golden Mic</div>
+                    <div class="award-badge locked" id="award-rising">🚀 Rising Star</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="guide-modal">
+        <div class="modal-content">
+            <h2>📖 How to Play VoiceClash</h2>
+            <hr style="margin: 15px 0; border: 1px solid rgba(255,255,255,0.1);">
+            <ul style="text-align: left; list-style-position: inside; line-height: 1.8; margin-bottom: 20px;">
+                <li>🎵 <strong>Step 1:</strong> Read the song title and target lyrics on screen.</li>
+                <li>🎙️ <strong>Step 2:</strong> Click <strong>Start Singing</strong> to open your microphone tuner simulation.</li>
+                <li>✅ <strong>Step 3:</strong> Hit <strong>Submit Performance</strong> when finished to process your frequency accuracy.</li>
+                <li>🏆 <strong>Step 4:</strong> Earn points to pass opponents, rank up leagues, and unlock shiny <strong>Awards</strong>!</li>
+            </ul>
+            <button onclick="toggleGuide(false)">Let's Sing! 🎉</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="score-popup-overlay">
+        <div class="score-popup">
+            <h2 id="popup-title">🎉 Round Complete! 🎉</h2>
+            <p id="popup-text">Calculating your pitch accuracy...</p>
+            <div id="popup-award-alert" style="margin-top: 15px; font-weight: bold; color: var(--gold);"></div>
+            <button style="margin-top: 20px;" onclick="closePopup()">Next Round ➡️</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
